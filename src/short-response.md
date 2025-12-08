@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -16,25 +17,68 @@ Using the code block below, explain what it means for a function call to be an "
 ```js
 const double = (num) => {
   return num * 2;
-}
+};
 
 const result = double(5);
 ```
 
 In your response, make sure to cover the following details:
+
 1. Explain what an "expression" is.
 2. Explain how it is determined what value a function call will resolve/evaluate to.
 3. Explain why function calls sometimes resolve/evaluate to `undefined`.
 
 ### Response 1
 
-Your response...
+#### What is an expression?
+
+In JavaScript, an expression is any piece of code that produces a value. For example: `double(5)` evaluates to whatever the function returns.
+
+Expressions can be used inside other expressions. For example:
+
+```js
+const result = double(5) + 10; //double(5) is evaluated first, then 10 is added.
+```
+
+When we say a function call is an expression, it means the function **produces a value when executed**, and that value can be used wherever a value is expected.
+
+#### How is it determined what value a function call will evaluate to?
+
+When you call a function like `double(5)`, JavaScript:
+
+- **Executes the function body** with the given arguments `(num = 5)`.
+
+- **Evaluates the** `return` **statement.**
+
+  - `return` num _ 2; 5 _ 2 = 10.
+
+* The function call **resolves/evaluates to that returned value** (`10`), which can be assigned to a variable, passed to another function, or used in any expression.
+
+```js
+const result = double(5); // double(5) evaluates to 10.
+console.log(result); // 10.
+```
+
+#### Why function calls sometimes evaluate to undefined
+
+If a function does not explicitly return a value, it implicitly returns `undefined`.
+
+```js
+const greet = (name) => {
+  console.log(`Hello, ${name}`);
+};
+
+const result = greet("Alice"); // prints "Hello, Alice"
+console.log(result); // undefined
+```
+
+Even though `greet` performs an action `(console.log)`, it **does not have a** `return` **statement**, so the function call itself evaluates to **undefined**.
 
 ---
 
 ## Prompt 2
 
-Analyze the following code. Then, fill in the template below with the callstack and the values of all variables at the moment when the `getFirstLetter()` function has just been called *for the first time* but has NOT yet returned.
+Analyze the following code. Then, fill in the template below with the callstack and the values of all variables at the moment when the `getFirstLetter()` function has just been called _for the first time_ but has NOT yet returned.
 
 ```js
 const buildProfile = (firstName, lastName, age) => {
@@ -42,23 +86,23 @@ const buildProfile = (firstName, lastName, age) => {
   const initials = extractInitials(firstName, lastName);
   const bio = `${fullName} (${initials}) - Age: ${age}`;
   return bio;
-}
+};
 
 const createFullName = (first, last) => {
   const fullName = first + " " + last;
   return fullName;
-}
+};
 
 const extractInitials = (first, last) => {
   const firstInitial = getFirstLetter(first); // <--- we're in this function call
   const lastInitial = getFirstLetter(last);
   return firstInitial + lastInitial;
-}
+};
 
 const getFirstLetter = (name) => {
   // ***draw the callstack at this moment before the return***
   return name[0].toUpperCase();
-}
+};
 
 const userProfile = buildProfile("reuben", "ogbonna", 24);
 console.log(userProfile); // reuben ogbonna (RO) - Age: 24
@@ -76,40 +120,43 @@ console.log(userProfile); // reuben ogbonna (RO) - Age: 24
 ```
 Callstack: (recent calls at the top)
 ---------------------------
-[           ]
-[           ]
-[           ]
-[           ]
+[getFirstLetter(name)]
+[extractInitials(first, last)]
+[buildProfile(firstName, lastName, age)]
+[(global)]
 
 
 Variables by Scope:
 ---------------------------
 Global Scope:
-- buildProfile = ?
-- createFullName = ?
-- extractInitials = ?
-- getFirstLetter = ?
-- userProfile = ?
+- buildProfile = function
+- createFullName = function
+- extractInitials = function
+- getFirstLetter = function
+- userProfile = waiting (buildProfile hasn’t returned yet)
 
-buildProfile() scope:
-- firstName = ?
-- lastName = ?
-- age = ?
-- fullName = ?
-- initials = ?
-- bio = ?
+buildProfile() scope: We are inside this line: const initials = extractInitials(firstName, lastName);
+- firstName = "reuben"
+- lastName = "ogbonna"
+- age = 24
+- fullName = "reuben ogbonna" (already returned from createFullName)
+- initials = waiting (extractInitials hasn't returned yet)
+- bio = undefined (not reached yet)
 
-createFullName() scope:
-- (list any parameters/variables)
+createFullName() scope: This function has already finished and is no longer on the stack at this moment,
+but you still list variables for completeness.
+- first = "reuben"
+- last = "ogbonna"
+- fullName = "reuben ogbonna"
 
-extractInitials() scope:
-- first = ?
-- last = ?
-- firstInitial = ?
-- lastInitial = ?
+extractInitials() scope: Currently paused on the first call to getFirstLetter.
+- first = "reuben"
+- last = "ogbonna"
+- firstInitial = waiting (waiting for getFirstLetter to return)
+- lastInitial = undefined (hasn't been reached yet)
 
-getFirstLetter() scope:
-- name = ?
+getFirstLetter() scope: This is the active function call.
+- name = "reuben"
 ```
 
 ---
@@ -125,7 +172,7 @@ let count = 0;
 
 const incrementA = () => {
   count = count + 1;
-}
+};
 
 incrementA();
 console.log(count);
@@ -139,7 +186,7 @@ let count = 0;
 const incrementB = () => {
   let count = 0;
   count = count + 1;
-}
+};
 
 incrementB();
 console.log(count);
