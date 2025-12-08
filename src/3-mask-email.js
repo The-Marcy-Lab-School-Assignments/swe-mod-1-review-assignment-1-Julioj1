@@ -1,8 +1,12 @@
 const maskEmail = (email) => {
    email = email.trim();
+
    const [before, after] = email.split("@");
+
    if (before.length <= 2) return email;
+
    const masked = before[0] + "***";
+   
    return masked + "@" + after;
 }
 
