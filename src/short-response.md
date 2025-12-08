@@ -178,6 +178,13 @@ incrementA();
 console.log(count);
 ```
 
+It prints: `1`. Why? Because:
+
+- The variable `count` is declared in the **global scope**.
+- Inside `incrementA()`, we do **not** declare a new `count`.
+- So `incrementA()` directly accesses and updates the global variable.
+- The line `count = count + 1` changes the global `count` from `0 to 1`.
+
 Example B
 
 ```js
@@ -192,9 +199,15 @@ incrementB();
 console.log(count);
 ```
 
-### Response 3
+It prints: `0`. Why? Because:
 
-Your response...
+- There is still a global `count` initialized to `0`.
+- But inside `incrementB()`, we declare a **new local variable**: `let count = 0;`.
+- This **shadows** the global `count`.
+- When we do `count = count + 1`, we are updating the **local count**,
+  **not** the global one.
+- When the function ends, the local `count` disappears from memory.
+- The global `count` was never changed, so it remains `0`.
 
 ---
 
@@ -220,7 +233,69 @@ Which approach would you choose and why? In your answer, identify at least one p
 
 ### Response 4
 
-Your response...
+I would generally choose **Approach B**, because it is **safer**, avoids a common bug, and does **not mutate the original array**.
+
+**Approach A:**
+
+If the student is **not** found, `indexOf()` returns `-1`.
+
+So `.splice(-1, 1)` removes the **last student in the array**, which is not the one you intended to remove.
+
+This is a major issue in real applications.
+
+You’d need an extra safety check:
+
+```js
+if (index !== -1) {
+  students.splice(index, 1);
+}
+```
+
+**Pros:**
+
+- More **concise** and **direct**.
+
+- **Fast** for removing a single known element.
+
+- Good when mutation is acceptable.
+
+**Cons:**
+
+- **Mutates** the original array.
+
+- Dangerous if `index` is `-1`.
+
+- Makes **debugging** harder because state **changes unexpectedly**.
+
+**Approach B:**
+
+**Pros:**
+
+Does **not mutate** the original array.
+
+- **No risk** of accidentally removing the wrong student.
+
+- **Clearer logic**: "keep everything except the one name".
+
+- **Easier** to reason about.
+
+**Cons:**
+
+- Slightly **more** code.
+
+- Creates a **new array** (uses more memory, but usually not significant)
+
+### Conclusion
+
+I would choose Approach B because:
+
+1. It **avoids the biggest bug**: accidentally removing the wrong student when `.indexOf` returns `-1`.
+
+2. It **avoids mutating** shared state.
+
+3. It’s easier to reason about and **safer** for **real-world** code.
+
+Approach A can work, but only if you carefully add error handling and you're okay with mutating the original array.
 
 ---
 
@@ -230,9 +305,9 @@ Label the basic array methods below with a 1-sentence description of what they d
 
 ### Response 5
 
-- `push(value)` - ???
-- `pop()` - ???
-- `shift()` - ???
-- `unshift(value)` - ???
-- `splice(index, deleteCount)` - ???
-- `slice(start, end)` - ???
+- `push(value)` - Adds a value to the **end** of the array and returns the new length (**mutating**).
+- `pop()` - Removes and returns the **last** element of the array (**mutating**).
+- `shift()` - Removes and returns the **first** element of the array (**mutating**).
+- `unshift(value)` - Adds a value to the **beginning** of the array and returns the new length (**mutating**).
+- `splice(index, deleteCount)` - Removes, replaces, or inserts elements starting at a given index (**mutating**).
+- `slice(start, end)` - Returns a **new array** containing elements from start to end (non-inclusive) without modifying the original (**non-mutating**).
