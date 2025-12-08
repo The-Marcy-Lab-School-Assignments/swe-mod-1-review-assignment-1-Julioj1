@@ -5,10 +5,11 @@ Analyze the following code. Identify the bug and fix it. Then, below, explain wh
 
 */
 const calculateDiscount = (price) => {
+  let discountRate = 0;
   if (price > 100) {
-    const discountRate = 0.1;
+    discountRate = 0.1;
   } else {
-    const discountRate = 0.05;
+    discountRate = 0.05;
   }
 
   const discount = price * discountRate;
